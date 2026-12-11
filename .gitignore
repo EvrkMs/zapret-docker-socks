@@ -1,0 +1,24 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local logs and downloaded release archives
+*.log
+*.log.*
+*.tar.gz
+*.tgz
+*.zip
+
+# Temporary verification files
+/.scratch/
+/.check-*/
+/.alt14-check/
+/.udp-check/
+/.log-check-*/
+/.quic-check-*/
+/.compose-check-*.exe
+
+# OS metadata
+Thumbs.db
+.DS_Store

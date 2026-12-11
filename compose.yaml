@@ -1,0 +1,19 @@
+services:
+  socks5:
+    build: .
+    init: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.tcp_timestamps: "1"
+    environment:
+      STRATEGY: ${STRATEGY:-alt14}
+      NFQWS_DEBUG: ${NFQWS_DEBUG:-0}
+      SOCKS_UDP_ADVERTISE_ADDR: ${SOCKS_UDP_ADVERTISE_ADDR:?Set the IPv4 address reachable from the Xray host}
+      SOCKS_UDP_PORT_RANGE: 40000-40063
+      SOCKS_UDP_USERNAME: ${SOCKS_UDP_USERNAME:-xray}
+      SOCKS_UDP_PASSWORD: ${SOCKS_UDP_PASSWORD:?Set a password for the remote SOCKS5 outbound}
+    ports:
+      - "${SOCKS_BIND_ADDR:-0.0.0.0}:${SOCKS_PORT:-10805}:1080/tcp"
+      - "${SOCKS_BIND_ADDR:-0.0.0.0}:40000-40063:40000-40063/udp"
