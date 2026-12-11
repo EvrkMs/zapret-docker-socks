@@ -2,6 +2,13 @@ services:
   socks5:
     build: .
     init: true
+    cpus: ${SOCKS_CPUS:-1.0}
+    mem_limit: ${SOCKS_MEMORY_LIMIT:-256m}
+    logging:
+      driver: local
+      options:
+        max-size: "${SOCKS_LOG_MAX_SIZE:-10m}"
+        max-file: "${SOCKS_LOG_MAX_FILES:-3}"
     cap_add:
       - NET_ADMIN
       - NET_RAW
